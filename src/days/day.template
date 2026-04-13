@@ -1,0 +1,35 @@
+use std::io;
+
+use thiserror::Error;
+
+use crate::utils::FileLinesResult;
+
+#[derive(Debug, Error)]
+pub enum TachyonError {
+    #[error("Error while reading file: {0}")]
+    File(#[from] io::Error),
+}
+
+pub fn part_1(lines_result: FileLinesResult) -> Result<usize, TachyonError> {
+    todo!()
+}
+
+pub fn part_2(lines_result: FileLinesResult) -> Result<usize, TachyonError> {
+    todo!()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::utils::read_lines;
+
+    #[test]
+    fn test_part_1() {
+        assert_eq!(part_1(read_lines("public/test_7")).unwrap(), 4277556);
+    }
+
+    #[test]
+    fn test_part_2() {
+        assert_eq!(part_1(read_lines("public/test_7")).unwrap(), 4277556);
+    }
+}
